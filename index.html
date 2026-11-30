@@ -267,7 +267,7 @@ h2{font-weight:600;font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spac
         <a class="w" id="send-wa" target="_blank" rel="noopener"></a>
         <a class="e" id="send-em" target="_blank" rel="noopener"></a>
         <small id="c-note"></small>
-        <div class="alt"><a id="send-alt" target="_blank" rel="noopener"></a><button type="button" id="copy-em"></button></div>
+        <div class="alt"><a id="send-alt"></a><button type="button" id="copy-msg"></button><button type="button" id="copy-em"></button></div>
       </div>
     </div>
   </div>
@@ -299,7 +299,7 @@ lk:{repo:"Kode",live:"Coba langsung",paper:"Paper",tableau:"Tableau",docs:"API d
 hAward:"Prestasi dan sertifikasi",a1:"Kompetisi dan prestasi",a2:"Sertifikasi",
 hContact:"Mari tetap terhubung",pContact:"Pilih keperluan, isi seperlunya, lalu kirim lewat WhatsApp atau email dengan satu ketukan.",
 need:"Keperluan",lother:"Tulis keperluannya",phOther:"Misalnya: minta materi pelatihan Excel",lname:"Nama",lorg:"Instansi atau perusahaan (opsional)",lmsg:"Pesan tambahan (opsional)",prevT:"Pratinjau pesan",
-sendWa:"Kirim lewat WhatsApp",sendEm:"Kirim lewat Gmail",note:"WhatsApp atau Gmail akan terbuka dengan pesan ini; tinggal tekan kirim",altMail:"Pakai aplikasi email lain",copyEm:"Salin alamat",copiedEm:"Alamat email tersalin",
+sendWa:"Kirim lewat WhatsApp",sendEm:"Kirim lewat Gmail",note:"WhatsApp atau Gmail akan terbuka dengan pesan ini; tinggal tekan kirim",altMail:"Aplikasi email di perangkat",copyMsg:"Salin pesan",copiedMsg:"Pesan tersalin, tempel di email mana saja",copyEm:"Salin alamat",copiedEm:"Alamat email tersalin",
 purp:{career:["Magang atau freelance","membicarakan kesempatan magang atau proyek freelance"],project:["Analisis & dashboard","membicarakan proyek analisis data, dashboard, atau otomasi"],ai:["Data science & AI","membicarakan proyek data science atau AI"],program:["Program development","berdiskusi tentang pengembangan program atau manajemen proyek"],train:["Narasumber atau pelatihan","mengundang Harits sebagai narasumber atau pelatih"],research:["Kolaborasi riset","berdiskusi tentang kolaborasi riset"],hi:["Sekadar menyapa","menyapa dan tetap terhubung"],other:["Lainnya","menyampaikan keperluan lain"]},
 hello:"Halo Harits,",iam:"saya",from:"dari",want:"Saya ingin",subj:"Dari kartu nama",
 wa:"WhatsApp",email:"Email",li:"LinkedIn",gh:"GitHub",ig:"Instagram",
@@ -317,7 +317,7 @@ lk:{repo:"Code",live:"Try it",paper:"Paper",tableau:"Tableau",docs:"API docs",ne
 hAward:"Awards and certifications",a1:"Awards",a2:"Certifications",
 hContact:"Let's keep in touch",pContact:"Pick a reason, fill in what you like, and send it by WhatsApp or email in one tap.",
 need:"Reason",lother:"What is it about?",phOther:"For example: asking for Excel training material",lname:"Name",lorg:"Organisation (optional)",lmsg:"Anything to add (optional)",prevT:"Message preview",
-sendWa:"Send via WhatsApp",sendEm:"Send via Gmail",note:"WhatsApp or Gmail opens with this message; just press send",altMail:"Use another email app",copyEm:"Copy address",copiedEm:"Email address copied",
+sendWa:"Send via WhatsApp",sendEm:"Send via Gmail",note:"WhatsApp or Gmail opens with this message; just press send",altMail:"Email app on this device",copyMsg:"Copy message",copiedMsg:"Message copied, paste it into any email",copyEm:"Copy address",copiedEm:"Email address copied",
 purp:{career:["Internship or freelance","talk about an internship or a freelance project"],project:["Analysis & dashboards","talk about a data analysis, dashboard or automation project"],ai:["Data science & AI","talk about a data science or AI project"],program:["Programme development","discuss programme development or project management"],train:["Talk or training","invite you to speak or run a training"],research:["Research collaboration","discuss a research collaboration"],hi:["Just saying hi","say hello and keep in touch"],other:["Something else","reach out about something else"]},
 hello:"Hi Harits,",iam:"I'm",from:"from",want:"I'd like to",subj:"From your business card",
 wa:"WhatsApp",email:"Email",li:"LinkedIn",gh:"GitHub",ig:"Instagram",
@@ -438,7 +438,8 @@ function message(){
   const ot=$("c-other").value.trim();
   const what=purpose==="other"&&ot?ot:u.purp[purpose][1];
   const lead=purpose==="other"&&ot?(lang==="id"?"Saya ingin menghubungi soal: ":"I'm reaching out about: ")+what+".":u.want+" "+what+".";
-  let body=first+" "+lead+(m?"\n\n"+m:"");
+  const lead2=(!n&&!o&&lang==="id")?lead[0].toLowerCase()+lead.slice(1):lead;
+  let body=first+" "+lead2+(m?"\n\n"+m:"");
   return {body,subject:u.subj+": "+(purpose==="other"&&ot?ot:u.purp[purpose][0])+(n?" ("+n+")":"")};
 }
 function updateMsg(){
@@ -512,7 +513,7 @@ function render(){
   $("purp").innerHTML=Object.keys(u.purp).map(k=>`<label><input type="radio" name="purp" value="${k}"${k===purpose?" checked":""}>${esc(u.purp[k][0])}</label>`).join("");
   $("send-wa").innerHTML=ICON.wa+esc(u.sendWa);
   $("send-em").innerHTML=ICON.email+esc(u.sendEm);
-  $("c-note").textContent=u.note;$("send-alt").textContent=u.altMail;$("copy-em").textContent=u.copyEm+" "+CONFIG.email;
+  $("c-note").textContent=u.note;$("send-alt").textContent=u.altMail;$("copy-msg").textContent=u.copyMsg;$("copy-em").textContent=u.copyEm+" "+CONFIG.email;
   updateMsg();
   $("cgrid").innerHTML=contacts(u).map(c=>`<a class="crow" href="${esc(c.href)}" target="_blank" rel="noopener">${ICON[c.k]}<div><b>${esc(c.label)}</b><span>${esc(c.show)}</span></div></a>`).join("");
   $("foot").textContent=u.foot;
@@ -563,7 +564,10 @@ $("l-en").addEventListener("click",()=>setLang("en"));
 $("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;applyFilter();});
 $("reasons").addEventListener("click",e=>{const b=e.target.closest(".ask");if(!b)return;purpose=b.dataset.p;for(const i of $("purp").querySelectorAll("input"))i.checked=i.value===purpose;updateMsg();$("kontak").scrollIntoView();setTimeout(()=>$("c-name").focus({preventScroll:true}),400);});
 $("purp").addEventListener("change",e=>{if(e.target.name==="purp"){purpose=e.target.value;updateMsg();}});
-$("copy-em").addEventListener("click",()=>{const b=$("copy-em"),u=UI[lang];const ok=()=>{b.textContent=u.copiedEm;setTimeout(()=>{b.textContent=u.copyEm+" "+CONFIG.email},1800)};try{navigator.clipboard.writeText(CONFIG.email).then(ok,ok)}catch(e){ok()}});
+function copyText(t){return new Promise(res=>{const fb=()=>{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();res(ok)};try{navigator.clipboard.writeText(t).then(()=>res(true),fb)}catch(e){fb()}})}
+function flash(b,msg,back){b.textContent=msg;setTimeout(()=>{b.textContent=tc(back())},2000)}
+$("copy-em").addEventListener("click",()=>{const b=$("copy-em"),u=UI[lang];copyText(CONFIG.email).then(ok=>{if(ok)flash(b,u.copiedEm,()=>u.copyEm+" "+CONFIG.email)})});
+$("copy-msg").addEventListener("click",()=>{const b=$("copy-msg"),u=UI[lang],x=message();copyText(CONFIG.email+"\n"+x.subject+"\n\n"+x.body).then(ok=>{if(ok)flash(b,u.copiedMsg,()=>u.copyMsg)})});
 for(const id of ["c-name","c-org","c-msg","c-other"])$(id).addEventListener("input",updateMsg);
 render();
 }
