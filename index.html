@@ -182,7 +182,25 @@ h2{font-weight:600;font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spac
 .foot{margin-top:36px;font-size:14px;color:#dbe6ff}
 @media(max-width:860px){.top,.feat,.compose,.trio{grid-template-columns:minmax(0,1fr)}.fig{height:440px}.reasons,.plist,.twin{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav .wrap{flex-wrap:wrap;gap:4px 12px}.links{order:3;flex-basis:100%;overflow-x:auto;margin:0 -6px}.brand{flex:1}.stop{grid-template-columns:4.8em 32px minmax(0,1fr);gap:0 10px}.stop .d{font-size:14px;white-space:normal}.fig{height:380px}.two{grid-template-columns:minmax(0,1fr)}.filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.filters button{flex:none}}
-@media(prefers-reduced-motion:reduce){.go,.fade{animation:none;stroke-dashoffset:0;opacity:1}html{scroll-behavior:auto}.btn{transition:none}}
+/* overview first, detail on request */
+.more{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:48px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:500 16px Figtree,sans-serif;cursor:pointer;transition:background-color .15s cubic-bezier(.22,1,.36,1),color .15s cubic-bezier(.22,1,.36,1)}
+.more:hover{background:var(--ink);color:var(--bg)}
+.more svg{width:18px;height:18px;flex:none;transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.more[aria-expanded=true] svg{transform:rotate(180deg)}
+#pengalaman .more{background:var(--soft)}#pengalaman .more:hover{background:var(--ink)}
+.chip.n{background:none;border:1px dashed var(--rule);color:var(--mute)}
+section.open .chip.n{display:none}
+#bantuan:not(.open) :is(.reason p,.sk p,.chip.x,#h-dom,#p-dom,#domains){display:none}
+#bantuan:not(.open) .reason h3{margin-bottom:10px}
+#proyek:not(.open) :is(#filters,#plist){display:none}
+#proyek:not(.open) .trio{margin-bottom:0}
+#pengalaman:not(.open) .stop .c>:is(p:not(.o),.lk){display:none}
+#pengalaman:not(.open) .stop .c{padding-bottom:14px}
+#prestasi:not(.open) .list li>div>:is(span,.lk){display:none}
+#prestasi:not(.open) .list li{padding:10px 0}
+@keyframes unfold{from{opacity:0;transform:translateY(-6px)}}
+section.reveal :is(.reason p,.sk p,.chip.x,#h-dom,#p-dom,#domains,#filters,#plist,.stop .c>p:not(.o),.stop .lk,.list li>div>span,.list .lk){animation:unfold .28s cubic-bezier(.22,1,.36,1)}
+@media(prefers-reduced-motion:reduce){.go,.fade{animation:none;stroke-dashoffset:0;opacity:1}html{scroll-behavior:auto}.btn,.more,.more svg{transition:none}section.reveal *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -223,6 +241,7 @@ h2{font-weight:600;font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spac
   <h3 class="subh" id="h-dom"></h3>
   <p class="lede" id="p-dom" style="margin-bottom:8px"></p>
   <div class="domains" id="domains"></div>
+  <button class="more" type="button" data-s="bantuan" aria-controls="bantuan"></button>
 </div></section>
 
 <section class="band" id="proyek"><div class="wrap">
@@ -231,12 +250,14 @@ h2{font-weight:600;font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spac
   <div class="trio" id="feat"></div>
   <div class="filters" id="filters" role="group"></div>
   <div class="plist" id="plist"></div>
+  <button class="more" type="button" data-s="proyek" aria-controls="proyek"></button>
 </div></section>
 
 <section class="band" id="pengalaman" style="background:var(--soft)"><div class="wrap">
   <h2 id="h-route"></h2>
   <p class="lede" id="p-route"></p>
   <ol class="route" id="route"></ol>
+  <button class="more" type="button" data-s="pengalaman" aria-controls="pengalaman"></button>
 </div></section>
 
 <section class="band" id="prestasi"><div class="wrap">
@@ -245,6 +266,7 @@ h2{font-weight:600;font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spac
     <div><h3 id="h-a1"></h3><ul class="list" id="awards"></ul></div>
     <div><h3 id="h-a2"></h3><ul class="list" id="certs"></ul></div>
   </div>
+  <button class="more" type="button" data-s="prestasi" aria-controls="prestasi"></button>
 </div></section>
 
 <section class="band contact" id="kontak"><div class="wrap">
@@ -291,7 +313,7 @@ role:["Data Scientist & AI Engineer","Statistika dan Sains Data, IPB University"
 greet:"Terima kasih sudah memindai kartu saya. Saya membangun analisis statistik, dashboard, otomasi data, dan aplikasi AI. Kalau ada yang ingin didiskusikan, kabari saya lewat WhatsApp atau email.",
 avail:"Terbuka untuk magang mulai awal 2027 dan freelance",ctaWa:"Chat WhatsApp",ctaEm:"Kirim email",ctaLi:"LinkedIn",
 inter:["Magang Kemendag","Sep–Des 2026"],next:["Stasiun Berikutnya","2027"],fig:"Peta jalur: data science, AI engineering, riset, dan organisasi bertemu di satu stasiun, lalu berlanjut ke 2027.",
-hHelp:"Yang bisa saya bantu kerjakan",pHelp:"Pilih salah satu, pesannya langsung tersusun di bagian kontak",ask:"Tulis pesan",tools:"Perkakas",hSkill:"Keahlian dan perkakas",hDom:"Domain bisnis yang pernah saya tangani",pDom:"Dihitung dari proyek di halaman ini",projN:"proyek",
+moreHelp:"Lihat detail keahlian dan domain",moreProj:"Lihat {n} proyek lainnya",moreRoute:"Lihat detail pengalaman",moreAward:"Lihat detail prestasi dan sertifikasi",less:"Ringkas kembali",hHelp:"Yang bisa saya bantu kerjakan",pHelp:"Pilih salah satu, pesannya langsung tersusun di bagian kontak",ask:"Tulis pesan",tools:"Perkakas",hSkill:"Keahlian dan perkakas",hDom:"Domain bisnis yang pernah saya tangani",pDom:"Dihitung dari proyek di halaman ini",projN:"proyek",
 hRoute:"Pengalaman",pRoute:"Magang, program intensif, dan peran memimpin, dari yang terbaru. Warna titik menunjukkan lintasannya di peta atas.",
 hProj:"Proyek",pProj:"Empat proyek unggulan, satu untuk tiap peran, lalu seluruh proyek lain. Analisis data dan statistik, dashboard dan otomasi, machine learning, sampai aplikasi. Tautan muncul kalau kodenya, versi live-nya, atau papernya bisa dibuka publik.",
 all:"Semua",cats:{data:"Analisis data & statistik",dash:"Dashboard & otomasi",ai:"Machine learning & AI",app:"Aplikasi",cyber:"Keamanan siber",prog:"Konsep produk & program"},
@@ -309,7 +331,7 @@ role:["Data Scientist & AI Engineer","Statistics and Data Science, IPB Universit
 greet:"Thanks for scanning my card. I build statistical analyses, dashboards, data automation and AI applications. If there is something you'd like to discuss, reach me on WhatsApp or email.",
 avail:"Open to internships from early 2027 and freelance projects",ctaWa:"Chat on WhatsApp",ctaEm:"Send an email",ctaLi:"LinkedIn",
 inter:["Ministry of Trade","Sep–Dec 2026"],next:["Next Station","2027"],fig:"Route map: data science, AI engineering, research and leadership meet at one station, then run on to 2027.",
-hHelp:"What I can help you with",pHelp:"Pick one and the message is drafted for you in the contact section",ask:"Write a message",tools:"Tools",hSkill:"Skills and tools",hDom:"Business domains I have worked in",pDom:"Counted from the projects on this page",projN:"projects",
+moreHelp:"Show skills and domains in detail",moreProj:"See {n} more projects",moreRoute:"Show experience details",moreAward:"Show award and certificate details",less:"Show less",hHelp:"What I can help you with",pHelp:"Pick one and the message is drafted for you in the contact section",ask:"Write a message",tools:"Tools",hSkill:"Skills and tools",hDom:"Business domains I have worked in",pDom:"Counted from the projects on this page",projN:"projects",
 hRoute:"Experience",pRoute:"Internships, intensive programmes and leadership roles, newest first. Dot colours match the lines on the map above.",
 hProj:"Projects",pProj:"Four highlights, one per role, then every other project. Data analysis and statistics, dashboards and automation, machine learning, and apps. Links appear where the code, a live version or the paper is public.",
 all:"All",cats:{data:"Data analysis & statistics",dash:"Dashboards & automation",ai:"Machine learning & AI",app:"Apps",cyber:"Cybersecurity",prog:"Product & programme concepts"},
@@ -491,7 +513,7 @@ function render(){
   $("reasons").innerHTML=REASONS.map(r=>{const t=r[lang];return `<div class="reason"><span class="ring" style="border-color:${r.c}"></span><div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><button class="ask" type="button" data-p="${r.p}">${esc(u.ask)}</button></div></div>`}).join("");
   $("h-skill").textContent=u.hSkill;$("h-dom").textContent=u.hDom;$("p-dom").textContent=u.pDom;
   const L=lang==="id"?0:1;
-  $("skills").innerHTML=SKILLS.map(k=>{const t=k[lang];return `<div class="sk"><h4>${esc(t[0])}</h4><p>${esc(t[1])}</p><div class="chips">${k.t.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>`}).join("");
+  $("skills").innerHTML=SKILLS.map(k=>{const t=k[lang];return `<div class="sk"><h4>${esc(t[0])}</h4><p>${esc(t[1])}</p><div class="chips">${k.t.map((x,i)=>`<span class="chip${i>3?" x":""}">${esc(x)}</span>`).join("")}${k.t.length>4?`<span class="chip n">+${k.t.length-4}</span>`:""}</div></div>`}).join("");
   const all=FEAT.concat(PROJ),dc={};
   all.forEach(p=>{if(!p.dom)return;(dc[p.dom]=dc[p.dom]||[]).push(p[lang][0])});
   $("domains").innerHTML=Object.keys(dc).sort((a,b)=>dc[b].length-dc[a].length).map(k=>`<div class="dm"><b>${esc(DOMS[k][L])} <small>${dc[k].length} ${esc(u.projN)}</small></b><span>${esc(dc[k].slice(0,3).join(", "))}</span></div>`).join("");
@@ -517,9 +539,24 @@ function render(){
   updateMsg();
   $("cgrid").innerHTML=contacts(u).map(c=>`<a class="crow" href="${esc(c.href)}" target="_blank" rel="noopener">${ICON[c.k]}<div><b>${esc(c.label)}</b><span>${esc(c.show)}</span></div></a>`).join("");
   $("foot").textContent=u.foot;
+  setMore();
   titleCase();
   draw();
 }
+
+const OPEN={};
+const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+function setMore(){
+  const u=UI[lang],lab={bantuan:u.moreHelp,proyek:u.moreProj.replace("{n}",PROJ.length),pengalaman:u.moreRoute,prestasi:u.moreAward};
+  document.querySelectorAll(".more").forEach(b=>{const k=b.dataset.s,o=!!OPEN[k];
+    $(k).classList.toggle("open",o);b.setAttribute("aria-expanded",o);
+    b.innerHTML=esc(tc(o?u.less:lab[k]))+CHEV});
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".more");if(!b)return;
+  const k=b.dataset.s,sec=$(k);OPEN[k]=!OPEN[k];setMore();
+  if(OPEN[k]){sec.classList.add("reveal");setTimeout(()=>sec.classList.remove("reveal"),400)}
+  else if(sec.getBoundingClientRect().top<0)sec.scrollIntoView({block:"start"});
+});
 
 let first=true;
 const svg=$("map");
